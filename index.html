@@ -150,10 +150,50 @@ footer .f-org2{font-weight:700;font-size:15px;color:#fff;line-height:1.5}
 }
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- book pages ---------- */
+body{background:linear-gradient(160deg,#3a2417,#5a3a22 45%,#2e1c11);padding:14px 10px 22px}
+.book-wrap{max-width:800px;margin:0 auto}
+.book{position:relative;background:linear-gradient(90deg,#e9dfc8 0,#fffdf5 34px,#fffdf5 calc(100% - 14px),#f3ead2 100%);
+ border-radius:8px 18px 18px 8px;overflow:hidden;
+ box-shadow:0 24px 60px rgba(0,0,0,.55),inset 18px 0 28px -18px rgba(90,60,20,.55),inset -10px 0 18px -12px rgba(90,60,20,.4),4px 0 0 #efe4c8,8px 0 0 #e6d9ba}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,rgba(70,45,15,.5),rgba(70,45,15,.14) 55%,transparent)}
+.page{display:none;flex-direction:column;min-height:min(88vh,980px);position:relative}
+.page.active{display:flex}
+.page main{width:100%}
+.page-num{align-self:center;margin:auto auto 10px;padding-top:14px;font-size:14px;color:#8a6d3b;font-weight:700;letter-spacing:.4px}
+.page2 main{padding-top:30px}
+.page2 footer{margin-top:auto}
+.leaf{position:absolute;inset:0;z-index:8;overflow:hidden;background:#fffdf5;pointer-events:none;
+ transform-origin:left center;backface-visibility:hidden;will-change:transform}
+.leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,40,10,.35),transparent 30%,rgba(255,255,255,.25) 70%,rgba(60,40,10,.18))}
+.leaf.turn-next{animation:flipNext .72s cubic-bezier(.3,.6,.3,1) both}
+.leaf.turn-prev{animation:flipPrev .72s cubic-bezier(.3,.6,.3,1) both}
+@keyframes flipNext{from{transform:perspective(1600px) rotateY(0)}to{transform:perspective(1600px) rotateY(-168deg)}}
+@keyframes flipPrev{from{transform:perspective(1600px) rotateY(-168deg)}to{transform:perspective(1600px) rotateY(0)}}
+.page.fade-in{animation:pageFade .3s ease both}
+@keyframes pageFade{from{opacity:.25}to{opacity:1}}
+.edge{position:absolute;top:0;bottom:0;width:24px;z-index:6;border:0;background:transparent;cursor:pointer;padding:0}
+.edge-l{left:0}.edge-r{right:0;background:linear-gradient(270deg,rgba(160,120,50,.20),transparent)}
+.edge:disabled{cursor:default;background:transparent}
+.book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:800px;margin:16px auto 0}
+.nav-btn{font-family:inherit;font-weight:700;font-size:16.5px;color:#3d2a10;background:linear-gradient(160deg,#f6d27a,#e8b33c);
+ border:0;border-radius:999px;padding:11px 20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.nav-btn:active{transform:scale(.97)}
+.nav-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.dots-nav{display:flex;align-items:center;gap:9px;color:#f6d27a;font-weight:700;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid #f6d27a;background:transparent;cursor:pointer;padding:0}
+.dot.on{background:#f6d27a}
+.swipe-hint{text-align:center;color:rgba(246,210,122,.85);font-size:14px;margin-top:10px}
+@media(max-width:480px){body{padding:8px 6px 18px}.nav-btn{font-size:15px;padding:10px 15px}.page{min-height:86vh}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none!important}}
 </style>
 </head>
 <body>
-
+<div class="book-wrap">
+<div class="book" id="book">
+<section class="page page1 active" data-page="1" aria-label="পৃষ্ঠা ১ — প্রচ্ছদ">
 <header class="hero">
   <div class="rays"></div><div class="dots"></div><div class="bunting"></div><div class="poster-frame"></div>
   <div class="hero-in">
@@ -165,7 +205,7 @@ footer .f-org2{font-weight:700;font-size:15px;color:#fff;line-height:1.5}
     <div class="slogan">প্রবাসী ও যুবক, একই পরিবার</div>
   </div>
 </header>
-<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C240,0 480,60 720,30 C960,0 1200,60 1440,20 L1440,60 Z" fill="#eaf6ef"/></svg>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C240,0 480,60 720,30 C960,0 1200,60 1440,20 L1440,60 Z" fill="#fffdf5"/></svg>
 
 <main>
 
@@ -195,7 +235,11 @@ footer .f-org2{font-weight:700;font-size:15px;color:#fff;line-height:1.5}
   </section>
 
   </div>
-
+</main>
+<div class="page-num">— পৃষ্ঠা ১ —</div>
+</section>
+<section class="page page2" data-page="2" aria-label="পৃষ্ঠা ২ — আমাদের কার্যক্রম">
+<main>
   <section class="card acts">
     <div class="card-head">
       <span class="ic">🌿</span>
@@ -209,7 +253,7 @@ footer .f-org2{font-weight:700;font-size:15px;color:#fff;line-height:1.5}
 
 
 </main>
-
+<div class="page-num">— পৃষ্ঠা ২ —</div>
 <footer>
   <div class="f-wrap">
     <div class="f-side f-left">
@@ -228,6 +272,72 @@ footer .f-org2{font-weight:700;font-size:15px;color:#fff;line-height:1.5}
     </div>
   </div>
 </footer>
-
+</section>
+<button class="edge edge-l" id="edgePrev" aria-label="আগের পৃষ্ঠা" disabled></button>
+<button class="edge edge-r" id="edgeNext" aria-label="পরের পৃষ্ঠা"></button>
+</div>
+<nav class="book-nav" aria-label="পৃষ্ঠা বদলান">
+  <button class="nav-btn" id="btnPrev" disabled>← আগের পৃষ্ঠা</button>
+  <div class="dots-nav"><button class="dot on" data-go="1" aria-label="পৃষ্ঠা ১"></button><span id="pageLabel">পৃষ্ঠা ১ / ২</span><button class="dot" data-go="2" aria-label="পৃষ্ঠা ২"></button></div>
+  <button class="nav-btn" id="btnNext">পরের পৃষ্ঠা →</button>
+</nav>
+<div class="swipe-hint">📖 বইয়ের মতো পৃষ্ঠা উল্টাতে ডানে-বামে swipe করুন, অথবা পৃষ্ঠার কিনারায় চাপ দিন</div>
+</div>
+<script>
+(function(){
+var book=document.getElementById('book');
+var pages=Array.prototype.slice.call(book.querySelectorAll('.page'));
+var cur=1,busy=false;
+var btnPrev=document.getElementById('btnPrev'),btnNext=document.getElementById('btnNext');
+var edgePrev=document.getElementById('edgePrev'),edgeNext=document.getElementById('edgeNext');
+var label=document.getElementById('pageLabel');
+var dots=Array.prototype.slice.call(document.querySelectorAll('.dot'));
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var BN=['১','২'];
+function sync(){
+ btnPrev.disabled=edgePrev.disabled=(cur===1);
+ btnNext.disabled=edgeNext.disabled=(cur===pages.length);
+ label.textContent='পৃষ্ঠা '+BN[cur-1]+' / '+BN[pages.length-1];
+ dots.forEach(function(d,i){d.classList.toggle('on',i===cur-1);});
+}
+function show(n){pages.forEach(function(p,i){p.classList.toggle('active',i===n-1);});cur=n;sync();}
+function go(n){
+ if(busy||n===cur||n<1||n>pages.length)return;
+ var from=pages[cur-1],to=pages[n-1],next=n>cur;
+ if(reduced){show(n);to.classList.remove('fade-in');void to.offsetWidth;to.classList.add('fade-in');window.scrollTo({top:0,behavior:'smooth'});return;}
+ busy=true;
+ book.style.minHeight=book.offsetHeight+'px';
+ var leaf=document.createElement('div');leaf.className='leaf';
+ var clone=(next?from:to).cloneNode(true);clone.classList.add('active');clone.removeAttribute('id');
+ leaf.appendChild(clone);book.appendChild(leaf);
+ if(next){show(n);}
+ leaf.classList.add(next?'turn-next':'turn-prev');
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(function(){
+   if(!next){show(n);}
+   leaf.remove();book.style.minHeight='';busy=false;
+ },740);
+}
+btnNext.addEventListener('click',function(){go(cur+1);});
+btnPrev.addEventListener('click',function(){go(cur-1);});
+edgeNext.addEventListener('click',function(){go(cur+1);});
+edgePrev.addEventListener('click',function(){go(cur-1);});
+dots.forEach(function(d){d.addEventListener('click',function(){go(parseInt(d.getAttribute('data-go'),10));});});
+var tx=null,ty=null;
+book.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+book.addEventListener('touchend',function(e){
+ if(tx===null)return;
+ var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=ty=null;
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.4)return;
+ if(e.target.closest&&e.target.closest('a,button'))return;
+ go(dx<0?cur+1:cur-1);
+},{passive:true});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')go(cur+1);
+ if(e.key==='ArrowLeft')go(cur-1);
+});
+sync();
+})();
+</script>
 </body>
 </html>
