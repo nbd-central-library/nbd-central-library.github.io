@@ -210,7 +210,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
 .pageno{z-index:6;background:rgba(253,246,227,.92);padding:2px 10px;border-radius:999px;pointer-events:none}
 /* no side marks/dashes */
 .toc-dots{display:none}
-.view[data-view="2"] .leaf{box-shadow:none}
+.view[data-view="2"] .leaf,.view[data-view="3"] .leaf{box-shadow:none}
 @media(max-width:760px){
  :root{--page-h:clamp(520px,78vh,640px)}
  .spread{height:calc(var(--page-h)*2);grid-template-rows:1fr 1fr}
@@ -296,6 +296,30 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
  .goals li{font-size:15px;line-height:1.55;padding:4px 0 4px 27px}
  .goals li::before{width:19px;height:19px;top:4px;font-size:12px}
 }
+
+/* full-page feature cards: photo card p2, result p3 */
+.feature-hero{text-align:center;margin:auto 0;padding:10px 6px}
+.feature-ico{font-size:84px;line-height:1.15}
+.feature-hero h2{font-size:clamp(30px,4vw,42px);line-height:1.35;color:var(--green)}
+.feature-hero p{font-size:18px;line-height:1.85;color:#7a6238}
+.feature-card{flex:1;min-height:0;display:flex;flex-direction:column}
+.feature-card .head{padding:30px 24px 24px}
+.feature-card .head .ico{font-size:58px}
+.feature-card .head h3{font-size:30px;line-height:1.4}
+.feature-card .body{justify-content:center;padding:28px 26px;gap:22px}
+.feature-card p{font-size:19px;line-height:1.9}
+.feature-card .btn{font-size:20px;padding:17px 22px;border-radius:14px}
+@media(max-width:760px){
+ .feature-ico{font-size:60px}
+ .feature-hero h2{font-size:28px}
+ .feature-hero p{font-size:16px;line-height:1.75}
+ .feature-card .head{padding:22px 18px 18px}
+ .feature-card .head .ico{font-size:44px}
+ .feature-card .head h3{font-size:25px}
+ .feature-card .body{padding:20px 18px;gap:16px}
+ .feature-card p{font-size:16.5px;line-height:1.8}
+ .feature-card .btn{font-size:18px;padding:15px 18px}
+}
 </style>
 </head>
 <body>
@@ -346,7 +370,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
      </div>
      <ul class="toc-list">
       <li><button class="toc-item" type="button" data-goto="2" data-hl="card-photo"><span class="toc-no">১</span><span class="toc-title">🎉 ৭ম প্রতিষ্ঠাবার্ষিকী ফটো কার্ড বানান</span><span class="toc-dots"></span><span class="toc-pg">পৃষ্ঠা ২</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item" type="button" data-goto="2" data-hl="card-result"><span class="toc-no">২</span><span class="toc-title">🏆 মেধা অন্বেষণ কুইজ ফলাফল দেখুন</span><span class="toc-dots"></span><span class="toc-pg">পৃষ্ঠা ২</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item" type="button" data-goto="3" data-hl="card-result"><span class="toc-no">২</span><span class="toc-title">🏆 মেধা অন্বেষণ কুইজ ফলাফল দেখুন</span><span class="toc-dots"></span><span class="toc-pg">পৃষ্ঠা ৩</span><span class="toc-arrow">→</span></button></li>
      </ul>
      <div class="toc-contact">
       <h3>💬 যোগাযোগ</h3>
@@ -363,12 +387,12 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
     <div class="leaf right">
      <div class="toc-chapter" style="margin-top:8px">🌿 আমাদের কার্যক্রম</div>
      <ul class="toc-list">
-      <li><button class="toc-item toc-year" type="button" data-goto="3" data-hl="chapter-y2021"><span class="toc-no">১</span><span class="toc-title">২০২১ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৬টি</span><span class="toc-pg">পৃষ্ঠা ৩</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item toc-year" type="button" data-goto="4" data-hl="chapter-y2022"><span class="toc-no">২</span><span class="toc-title">২০২২ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৭৭টি</span><span class="toc-pg">পৃষ্ঠা ৪</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item toc-year" type="button" data-goto="5" data-hl="chapter-y2023"><span class="toc-no">৩</span><span class="toc-title">২০২৩ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">১১৬টি</span><span class="toc-pg">পৃষ্ঠা ৫</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item toc-year" type="button" data-goto="6" data-hl="chapter-y2024"><span class="toc-no">৪</span><span class="toc-title">২০২৪ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">১১৯টি</span><span class="toc-pg">পৃষ্ঠা ৬</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item toc-year" type="button" data-goto="7" data-hl="chapter-y2025"><span class="toc-no">৫</span><span class="toc-title">২০২৫ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৭৫টি</span><span class="toc-pg">পৃষ্ঠা ৭</span><span class="toc-arrow">→</span></button></li>
-      <li><button class="toc-item toc-year" type="button" data-goto="8" data-hl="chapter-y2026"><span class="toc-no">৬</span><span class="toc-title">২০২৬ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৯১টি</span><span class="toc-pg">পৃষ্ঠা ৮</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="4" data-hl="chapter-y2021"><span class="toc-no">১</span><span class="toc-title">২০২১ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৬টি</span><span class="toc-pg">পৃষ্ঠা ৪</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="5" data-hl="chapter-y2022"><span class="toc-no">২</span><span class="toc-title">২০২২ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৭৭টি</span><span class="toc-pg">পৃষ্ঠা ৫</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="6" data-hl="chapter-y2023"><span class="toc-no">৩</span><span class="toc-title">২০২৩ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">১১৬টি</span><span class="toc-pg">পৃষ্ঠা ৬</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="7" data-hl="chapter-y2024"><span class="toc-no">৪</span><span class="toc-title">২০২৪ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">১১৯টি</span><span class="toc-pg">পৃষ্ঠা ৭</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="8" data-hl="chapter-y2025"><span class="toc-no">৫</span><span class="toc-title">২০২৫ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৭৫টি</span><span class="toc-pg">পৃষ্ঠা ৮</span><span class="toc-arrow">→</span></button></li>
+      <li><button class="toc-item toc-year" type="button" data-goto="9" data-hl="chapter-y2026"><span class="toc-no">৬</span><span class="toc-title">২০২৬ সালের কার্যক্রম দেখুন</span><span class="toc-dots"></span><span class="toc-count">৯১টি</span><span class="toc-pg">পৃষ্ঠা ৯</span><span class="toc-arrow">→</span></button></li>
      </ul>
      <p class="toc-note">যে অধ্যায়টি পড়তে চান, তার পাশের তীর (→) বাটনে চাপ দিন — বইয়ের পৃষ্ঠা উল্টে সরাসরি সেই পেজে পৌঁছে যাবেন।</p>
      <span class="pageno">পৃষ্ঠা ১</span>
@@ -376,27 +400,24 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
    </div>
   </section>
 
-  <!-- Page 2: photo card | result -->
+  <!-- Page 2: photo card only, full page -->
   <section class="view" data-view="2">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
-     <div class="big-card" id="card-photo">
-      <div class="head red"><div class="ico">🎉</div><h3>৭ম প্রতিষ্ঠাবার্ষিকী<br>ফটো কার্ড</h3></div>
-      <div class="body">
-       <p>“প্রবাসী ও যুবক, একই পরিবার”<br>নিজের ছবি, নাম ও পদবি দিয়ে প্রতিষ্ঠাবার্ষিকীর ফটো কার্ড বানিয়ে ডাউনলোড করুন।</p>
-       <a class="btn green" href="https://hwy8jmnrzwd5.ample.run" target="_blank" rel="noopener">📸 ফটো কার্ড বানান →</a>
-      </div>
+     <div class="feature-hero">
+      <div class="feature-ico">🎉</div>
+      <h2 class="page-title">৭ম প্রতিষ্ঠাবার্ষিকী<br>ফটো কার্ড বানান</h2>
+      <div class="rule" style="margin:14px auto"></div>
+      <p>“প্রবাসী ও যুবক, একই পরিবার”</p>
      </div>
-     
     </div>
     <div class="leaf right">
-     
-     <div class="big-card" id="card-result">
-      <div class="head green"><div class="ico">🏆</div><h3>মেধা অন্বেষণ কুইজ<br>প্রতিযোগিতা ২০২৬</h3></div>
+     <div class="big-card feature-card" id="card-photo">
+      <div class="head red"><div class="ico">📸</div><h3>নিজের ফটো কার্ড<br>বানিয়ে নিন</h3></div>
       <div class="body">
-       <p id="result-status">ফলাফল প্রকাশিত হবে ২৫ ডিসেম্বর ২০২৬, রাত ১২টায়।</p>
-       <a class="btn gold" href="https://medha-onneshon.github.io/result-2026/" target="_blank" rel="noopener">ফলাফল দেখুন →</a>
+       <p>নিজের ছবি, নাম ও পদবি দিয়ে<br>৭ম প্রতিষ্ঠাবার্ষিকীর ফটো কার্ড বানিয়ে<br>ডাউনলোড করুন।</p>
+       <a class="btn green" href="https://hwy8jmnrzwd5.ample.run" target="_blank" rel="noopener">📸 ফটো কার্ড বানান →</a>
       </div>
      </div>
      <span class="pageno">পৃষ্ঠা ২</span>
@@ -404,8 +425,33 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
    </div>
   </section>
 
-  <!-- Page 3: chapter 1 — 2021 only -->
+  <!-- Page 3: result only, full page -->
   <section class="view" data-view="3">
+   <div class="spread">
+    <div class="leaf left">
+     <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
+     <div class="feature-hero">
+      <div class="feature-ico">🏆</div>
+      <h2 class="page-title">মেধা অন্বেষণ কুইজ<br>ফলাফল দেখুন</h2>
+      <div class="rule" style="margin:14px auto"></div>
+      <p>মেধা অন্বেষণ কুইজ প্রতিযোগিতা ২০২৬</p>
+     </div>
+    </div>
+    <div class="leaf right">
+     <div class="big-card feature-card" id="card-result">
+      <div class="head green"><div class="ico">🏆</div><h3>মেধা অন্বেষণ কুইজ<br>প্রতিযোগিতা ২০২৬</h3></div>
+      <div class="body">
+       <p id="result-status">ফলাফল প্রকাশিত হবে ২৫ ডিসেম্বর ২০২৬, রাত ১২টায়।</p>
+       <a class="btn gold" href="https://medha-onneshon.github.io/result-2026/" target="_blank" rel="noopener">ফলাফল দেখুন →</a>
+      </div>
+     </div>
+     <span class="pageno">পৃষ্ঠা ৩</span>
+    </div>
+   </div>
+  </section>
+
+  <!-- Page 4: chapter 1 — 2021 only -->
+  <section class="view" data-view="4">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -425,13 +471,13 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <div class="ch-name">২০২১ সালের কার্যক্রম দেখুন</div>
       <span class="ch-go">৬টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
-     <span class="pageno">পৃষ্ঠা ৩</span>
+     <span class="pageno">পৃষ্ঠা ৪</span>
     </div>
    </div>
   </section>
 
-  <!-- Page 4: chapter 2 — 2022 only -->
-  <section class="view" data-view="4">
+  <!-- Page 5: chapter 2 — 2022 only -->
+  <section class="view" data-view="5">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -451,13 +497,13 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <div class="ch-name">২০২২ সালের কার্যক্রম দেখুন</div>
       <span class="ch-go">৭৭টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
-     <span class="pageno">পৃষ্ঠা ৪</span>
+     <span class="pageno">পৃষ্ঠা ৫</span>
     </div>
    </div>
   </section>
 
-  <!-- Page 5: chapter 3 — 2023 only -->
-  <section class="view" data-view="5">
+  <!-- Page 6: chapter 3 — 2023 only -->
+  <section class="view" data-view="6">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -477,13 +523,13 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <div class="ch-name">২০২৩ সালের কার্যক্রম দেখুন</div>
       <span class="ch-go">১১৬টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
-     <span class="pageno">পৃষ্ঠা ৫</span>
+     <span class="pageno">পৃষ্ঠা ৬</span>
     </div>
    </div>
   </section>
 
-  <!-- Page 6: chapter 4 — 2024 only -->
-  <section class="view" data-view="6">
+  <!-- Page 7: chapter 4 — 2024 only -->
+  <section class="view" data-view="7">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -503,13 +549,13 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <div class="ch-name">২০২৪ সালের কার্যক্রম দেখুন</div>
       <span class="ch-go">১১৯টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
-     <span class="pageno">পৃষ্ঠা ৬</span>
+     <span class="pageno">পৃষ্ঠা ৭</span>
     </div>
    </div>
   </section>
 
-  <!-- Page 7: chapter 5 — 2025 only -->
-  <section class="view" data-view="7">
+  <!-- Page 8: chapter 5 — 2025 only -->
+  <section class="view" data-view="8">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -529,13 +575,13 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <div class="ch-name">২০২৫ সালের কার্যক্রম দেখুন</div>
       <span class="ch-go">৭৫টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
-     <span class="pageno">পৃষ্ঠা ৭</span>
+     <span class="pageno">পৃষ্ঠা ৮</span>
     </div>
    </div>
   </section>
 
-  <!-- Page 8: chapter 6 — 2026 only -->
-  <section class="view" data-view="8">
+  <!-- Page 9: chapter 6 — 2026 only -->
+  <section class="view" data-view="9">
    <div class="spread">
     <div class="leaf left">
      <div class="back-row"><button class="back-btn" type="button" data-goto="1">← সূচিপত্র</button></div>
@@ -556,7 +602,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <span class="ch-go">৯১টি পোস্ট • কার্যক্রম দেখুন →</span>
      </a>
      <a class="all-link" href="activities.html">সকল কার্যক্রম তারিখসহ দেখুন →</a>
-     <span class="pageno">পৃষ্ঠা ৮</span>
+     <span class="pageno">পৃষ্ঠা ৯</span>
     </div>
    </div>
   </section>
@@ -577,7 +623,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
  var flip=document.getElementById('flip'),book=document.getElementById('book');
  var prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn');
  var dotsBox=document.getElementById('dots'),ind=document.getElementById('indicator');
- var bn=['০','১','২','৩','৪','৫','৬','৭','৮'],cur=0,busy=false;
+ var bn=['০','১','২','৩','৪','৫','৬','৭','৮','৯'],cur=0,busy=false;
  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  views.forEach(function(_,i){
   var d=document.createElement('button');d.type='button';d.className='dot';
@@ -588,7 +634,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
  function render(){
   views.forEach(function(v,i){v.classList.toggle('active',i===cur);});
   dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
-  ind.textContent=cur===0?'প্রচ্ছদ':'পৃষ্ঠা '+bn[cur]+' / ৮';
+  ind.textContent=cur===0?'প্রচ্ছদ':'পৃষ্ঠা '+bn[cur]+' / ৯';
   prev.disabled=cur===0;next.disabled=cur===views.length-1;
  }
  function highlight(id){
