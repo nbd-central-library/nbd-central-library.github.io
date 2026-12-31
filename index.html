@@ -239,6 +239,39 @@ body{background:linear-gradient(160deg,#3a2417,#5a3a22 45%,#2e1c11);padding:14px
  .toc-no,.toc-arrow{width:34px;height:34px}
  .page-top{padding:16px 30px 0}
 }
+
+/* ---------- gorgeous full-green cover (2026-12-31) ---------- */
+.page1 .page-num{position:absolute;bottom:8px;right:26px;margin:0;padding:0;z-index:4}
+.spread-cover{background:linear-gradient(160deg,#021f15,#053d2b 45%,#0b6e4f)}
+.spread-cover .hero{flex:1;min-height:100%;padding:64px 26px 70px;background:
+ radial-gradient(620px 360px at 50% -90px,rgba(246,210,122,.6),transparent 62%),
+ radial-gradient(480px 320px at 95% 108%,rgba(232,179,60,.28),transparent 60%),
+ radial-gradient(460px 300px at 2% 104%,rgba(14,125,107,.55),transparent 62%),
+ repeating-radial-gradient(circle at 50% 42%,rgba(246,210,122,.05) 0 2px,transparent 2px 26px),
+ linear-gradient(155deg,#021a11 0,#043626 32%,#07573c 62%,#0b6e4f 100%)}
+.spread-cover .poster-frame{inset:16px;border:2px solid rgba(246,210,122,.85);border-radius:20px;
+ box-shadow:inset 0 0 0 6px rgba(2,31,21,.35),inset 0 0 0 8px rgba(246,210,122,.45),inset 0 0 70px rgba(0,0,0,.35)}
+.spread-cover .poster-frame::before,.spread-cover .poster-frame::after{content:"✦";position:absolute;color:var(--gold2);
+ font-size:22px;line-height:1;text-shadow:0 0 12px rgba(246,210,122,.8)}
+.spread-cover .poster-frame::before{top:10px;left:14px}
+.spread-cover .poster-frame::after{bottom:10px;right:14px}
+.spread-cover .hero .logo{width:172px;height:172px;border-width:5px;
+ box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 10px rgba(232,179,60,.16),0 0 0 12px rgba(246,210,122,.5),0 0 60px rgba(246,210,122,.55)}
+.spread-cover .lib-name{margin-top:24px;font-size:clamp(30px,4.6vw,44px)}
+.spread-cover .org-name{font-size:clamp(22px,3.4vw,32px);margin-top:6px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.spread-cover .addr{margin-top:20px;background:rgba(2,31,21,.45);border:1.5px solid rgba(246,210,122,.8);
+ padding:7px 22px;font-size:16.5px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.cover-ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;color:var(--gold2)}
+.cover-ornament span{display:block;width:92px;height:2px;border-radius:99px;
+ background:linear-gradient(90deg,transparent,var(--gold))}
+.cover-ornament span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.cover-ornament i{font-style:normal;font-size:20px;text-shadow:0 0 14px rgba(246,210,122,.9)}
+@media(max-width:760px){
+ .spread-cover .hero{padding:52px 18px 58px}
+ .spread-cover .hero .logo{width:140px;height:140px}
+ .cover-ornament{margin-top:24px}.cover-ornament span{width:64px}
+ .page1 .page-num{right:20px}
+}
 </style>
 </head>
 <body>
@@ -254,8 +287,7 @@ body{background:linear-gradient(160deg,#3a2417,#5a3a22 45%,#2e1c11);padding:14px
     <div class="lib-name">📚 NBD Central Library</div>
     <h1 class="org-name">উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ</h1>
     <span class="addr">📍 উত্তর ব্রাহ্মণ ডেঙ্গা, চরতী, সাতকানিয়া, চট্টগ্রাম</span>
-    <div><span class="anniv-badge">🎉 ৭ম প্রতিষ্ঠাবার্ষিকী • ৫ জানুয়ারি ২০২৭</span></div>
-    <div class="slogan">প্রবাসী ও যুবক, একই পরিবার</div>
+    <div class="cover-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
   </div>
 </header>
 </div>
