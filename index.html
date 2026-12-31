@@ -203,7 +203,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
 /* ---------- uniform page size: every spread identical ---------- */
 :root{--page-h:clamp(600px,84vh,760px)}
 .spread{height:var(--page-h)}
-.leaf{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+.leaf{height:100%;min-height:0;overflow:hidden;
  display:flex;flex-direction:column}
 .leaf.cover{overflow:hidden}
 .big-card{flex:1;min-height:0;height:auto}
@@ -227,6 +227,75 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
 .ch-full .ch-year{font-size:clamp(56px,8vw,84px)}
 .ch-full .ch-name{font-size:22px;margin-top:6px}
 .ch-full .ch-go{align-self:center;margin-top:22px;padding:12px 26px;font-size:17px}
+
+/* ---------- no page-internal scroll: content fits with bottom margin ---------- */
+.leaf{overflow:hidden;padding-bottom:64px}
+.about p{font-size:17.5px;line-height:1.8;margin-bottom:14px}
+.about .office-addr{margin-top:20px;background:#fbf0cd;border:1.5px solid var(--gold);border-radius:14px;
+ padding:14px 18px;font-size:16.5px;line-height:1.7;text-align:left}
+.about .office-addr b{color:var(--green)}
+.about .office-addr::first-letter{font-size:1em;float:none;padding:0;color:inherit}
+.toc-head h2.page-title{font-size:30px}
+.toc-list{margin-top:8px}
+.toc-item{padding:8px 6px;font-size:16.5px}
+.toc-chapter{margin:12px 0 4px}
+.toc-contact{margin-top:16px;padding-top:12px}
+.toc-contact h3{font-size:19px}
+.toc-contact .icon-row{margin:10px 0 6px}
+.toc-contact .icon-btn{width:46px;height:46px}
+.toc-contact .icon-btn svg{width:22px;height:22px}
+.toc-contact .contact-note{font-size:13.5px;line-height:1.6}
+.toc-identity{margin-top:10px;font-size:13.5px;line-height:1.6}
+.toc-note{margin-top:14px;font-size:14.5px;line-height:1.65}
+.big-card .head{padding:16px 18px 12px}
+.head .ico{font-size:32px}
+.head h3{font-size:21px;margin-top:5px}
+.big-card .body{padding:16px 18px;gap:12px}
+.big-card p{font-size:16px;line-height:1.7}
+.btn{font-size:17px;padding:12px 16px}
+.back-row{margin-bottom:10px}
+.ch-hero-year{font-size:clamp(54px,7.5vw,80px)}
+.ch-full{padding:26px 22px}
+.ch-full .ch-year{font-size:clamp(48px,7vw,72px)}
+@media(max-width:760px){
+ .leaf{padding:24px 20px 58px}
+ .cover-in{padding:24px 16px 40px;gap:10px}
+ .cover .logo{width:108px;height:108px}
+ .lib-name{font-size:27px}
+ .org-name{font-size:19px}
+ .addr{font-size:14px;padding:4px 14px}
+ h2.page-title{font-size:26px}
+ .rule{margin:9px 0 14px}
+ .about p{font-size:16px;line-height:1.75;margin-bottom:12px}
+ .about .office-addr{margin-top:14px;padding:11px 14px;font-size:15px}
+ .toc-head h2.page-title{font-size:25px}
+ .toc-item{font-size:15px;padding:7px 4px;gap:7px}
+ .toc-no{width:26px;height:26px;font-size:13.5px}
+ .toc-arrow{width:29px;height:29px;font-size:16px}
+ .toc-count{font-size:12px;padding:1px 8px}
+ .toc-pg{font-size:13px}
+ .toc-contact{margin-top:12px;padding-top:10px}
+ .toc-contact .icon-btn{width:42px;height:42px}
+ .toc-contact .contact-note{font-size:12.5px}
+ .toc-identity{font-size:12.5px;margin-top:8px}
+ .toc-note{font-size:13.5px;margin-top:10px}
+ .ch-hero-year{font-size:56px}
+ .ch-full .ch-year{font-size:52px}
+ .ch-full .ch-name{font-size:19px}
+}
+
+/* about: লক্ষ্য ও উদ্দেশ্য */
+.goals-title{font-size:20px;color:var(--green);margin:4px 0 10px}
+.goals{list-style:none;margin:0 0 4px}
+.goals li{position:relative;font-size:16.5px;line-height:1.65;padding:5px 0 5px 30px}
+.goals li::before{content:"✓";position:absolute;left:0;top:5px;width:21px;height:21px;border-radius:50%;
+ background:linear-gradient(135deg,var(--gold2),var(--gold));color:#4d3803;font-weight:800;font-size:13px;
+ display:grid;place-items:center}
+@media(max-width:760px){
+ .goals-title{font-size:18px;margin-bottom:7px}
+ .goals li{font-size:15px;line-height:1.55;padding:4px 0 4px 27px}
+ .goals li::before{width:19px;height:19px;top:4px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -251,10 +320,16 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
      <div class="kicker">পরিচিতি</div>
      <h2 class="page-title">আমাদের সম্পর্কে</h2>
      <div class="rule"></div>
-     <p>NBD Central Library একটি পাবলিক লাইব্রেরি, যা উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদের অর্থায়নে পরিচালিত। চট্টগ্রামের সাতকানিয়া উপজেলার চরতী ইউনিয়নের উত্তর ব্রাহ্মণ ডেঙ্গা গ্রামে অবস্থিত এই লাইব্রেরি এলাকার সবার জন্য জ্ঞানচর্চার একটি উন্মুক্ত ঠিকানা।</p>
-     <p>এখানে শিশু-কিশোররা বই পড়তে পারে, পড়াশোনার পাশাপাশি গড়ে তুলতে পারে বই পড়ার অভ্যাস। শিক্ষা ও মেধা বিকাশে পরিষদ নিয়মিত আয়োজন করে মেধা অন্বেষণ কুইজ প্রতিযোগিতাসহ নানা শিক্ষামূলক কার্যক্রম, যাতে শিক্ষার্থীরা উৎসাহ ও অনুপ্রেরণা পায়।</p>
-     <p>শিক্ষা, মেধা বিকাশ ও সমাজকল্যাণমূলক কাজে পরিষদ ২০২১ সাল থেকে ধারাবাহিকভাবে সক্রিয়; ২০২১ থেকে ২০২৬ সাল পর্যন্ত আমাদের ৪৮৪টি কার্যক্রমের বিবরণ এই ওয়েবসাইটের সূচিপত্রে সাল অনুযায়ী সাজানো আছে।</p>
-     <p class="sig">— উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ</p>
+     <p>NBD Central Library উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদের অর্থায়নে পরিচালিত একটি পাবলিক লাইব্রেরি।</p>
+     <h3 class="goals-title">🎯 লক্ষ্য ও উদ্দেশ্য</h3>
+     <ul class="goals">
+      <li>শিশু-কিশোরদের বই পড়ার অভ্যাস গড়ে তোলা</li>
+      <li>শিক্ষা ও মেধা বিকাশে সহায়তা করা</li>
+      <li>সবার জন্য জ্ঞানচর্চার উন্মুক্ত পরিবেশ তৈরি</li>
+      <li>শিক্ষার্থীদের উৎসাহ ও অনুপ্রেরণা দেওয়া</li>
+      <li>সমাজকল্যাণ ও সচেতনতা বাড়ানো</li>
+     </ul>
+     <p class="office-addr"><b>কার্যালয়ের ঠিকানা</b><br>আনন্দ মার্কেট, পশ্চিম পাড়া, উত্তর ব্রাহ্মণডেঙ্গা, চরতী, সাতকানিয়া, চট্টগ্রাম</p>
           <button class="corner-tab" data-goto="1" type="button">সূচিপত্র →</button>
     </div>
    </div>
@@ -282,7 +357,7 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
       <span class="icon-btn mail" role="img" aria-label="লাইব্রেরিতে চিঠি পাঠান: শীঘ্রই চালু হবে" title="লাইব্রেরিতে চিঠি পাঠান: শীঘ্রই চালু হবে"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4zM4 8.9V17h16V8.9l-8 5.6-8-5.6z"/></svg></span>
      </div>
       <p class="contact-note">Facebook Page ও মূল সংগঠনের ওয়েবসাইটে যেতে আইকনে চাপ দিন।<br>WhatsApp ও লাইব্রেরিতে চিঠি পাঠানোর সেবা শীঘ্রই চালু হবে।</p>
-      <p class="toc-identity"><b>📚 NBD Central Library</b><br>উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ<br>উত্তর ব্রাহ্মণ ডেঙ্গা, চরতী, সাতকানিয়া, চট্টগ্রাম</p>
+      <p class="toc-identity"><b>📚 NBD Central Library</b><br>উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ<br>কার্যালয়: আনন্দ মার্কেট, পশ্চিম পাড়া, উত্তর ব্রাহ্মণডেঙ্গা, চরতী, সাতকানিয়া, চট্টগ্রাম</p>
      </div>
     </div>
     <div class="leaf right">
