@@ -20,33 +20,31 @@ body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;color:
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 /* ---------- 3D book scene ---------- */
-.scene{max-width:1060px;margin:0 auto;perspective:1800px;perspective-origin:50% 30%}
-.book{position:relative;transform:rotateX(5deg) rotateY(-7deg);transform-style:preserve-3d;
+.scene{max-width:1060px;margin:0 auto;perspective:1600px;perspective-origin:50% 50%}
+.book{position:relative;transform:rotateX(2deg);transform-origin:50% 50%;transform-style:preserve-3d;
  transition:transform .8s cubic-bezier(.2,.7,.3,1);margin:14px 10px 30px}
-.book:hover{transform:rotateX(2deg) rotateY(-3deg)}
+.book:hover{transform:rotateX(2deg)}
 /* thick page block: bottom + right edges */
-.book::before{content:"";position:absolute;left:8px;right:-10px;bottom:-16px;height:16px;z-index:0;
+.book::before{content:"";position:absolute;left:10px;right:10px;bottom:-15px;height:15px;z-index:0;
  background:repeating-linear-gradient(180deg,#fff8e6 0 2px,#e8dcc0 2px 3px,#fbf2da 3px 5px);
- transform:skewX(-38deg);transform-origin:top left;border-radius:0 0 4px 2px;
+ transform:none;border-radius:0 0 6px 6px;
  box-shadow:0 34px 44px rgba(0,0,0,.55)}
-.book::after{content:"";position:absolute;top:6px;bottom:-8px;right:-13px;width:13px;z-index:0;
- background:repeating-linear-gradient(90deg,#fff8e6 0 2px,#e2d4b4 2px 3px,#fbf2da 3px 5px);
- transform:skewY(-32deg);transform-origin:top left;border-radius:0 3px 3px 0}
+.book::after{display:none} /* no one-sided side block: book must mirror */
 .book-shadow{height:26px;margin:-6px 30px 6px;background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.55),transparent 70%);filter:blur(6px)}
 /* hard cover peeking around pages */
-.cover-board{position:absolute;inset:-10px -12px -12px -14px;z-index:0;border-radius:10px 14px 14px 10px;
- background:linear-gradient(135deg,#0a5c3e,#04301f 70%);box-shadow:inset 0 0 0 2px rgba(217,169,59,.55),inset 14px 0 22px rgba(0,0,0,.45)}
+.cover-board{position:absolute;inset:-11px;z-index:0;border-radius:12px;
+ background:linear-gradient(135deg,#0a5c3e,#04301f 70%);box-shadow:inset 0 0 0 2px rgba(217,169,59,.55)}
 .view{display:none;position:relative;z-index:1}
 .view.active{display:block}
-.spread{display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:6px 10px 10px 6px;
+.spread{display:grid;grid-template-columns:50% 50%;gap:0;position:relative;border-radius:8px;
  box-shadow:0 18px 40px rgba(0,0,0,.45)}
 /* centre spine gutter */
 .spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:64px;transform:translateX(-50%);pointer-events:none;z-index:5;
  background:linear-gradient(90deg,transparent,rgba(60,40,10,.20) 38%,rgba(40,26,6,.42) 50%,rgba(60,40,10,.20) 62%,transparent)}
 .leaf{position:relative;padding:34px 36px 46px;min-height:560px;overflow:hidden;
  background:linear-gradient(100deg,var(--paper2),var(--paper) 18%,#fffaf0 55%,var(--paper))}
-.leaf.left{border-radius:6px 0 0 6px;box-shadow:inset -28px 0 34px -22px rgba(80,55,15,.45)}
-.leaf.right{border-radius:0 10px 10px 0;box-shadow:inset 28px 0 34px -22px rgba(80,55,15,.45);
+.leaf.left{border-radius:8px 0 0 8px;box-shadow:inset -28px 0 34px -22px rgba(80,55,15,.45)}
+.leaf.right{border-radius:0 8px 8px 0;box-shadow:inset 28px 0 34px -22px rgba(80,55,15,.45);
  background:linear-gradient(260deg,var(--paper2),var(--paper) 18%,#fffaf0 55%,var(--paper))}
 .pageno{position:absolute;bottom:14px;font-size:13px;color:#8a744a;letter-spacing:.04em}
 .leaf.left .pageno{left:36px}.leaf.right .pageno{right:36px}
@@ -54,14 +52,14 @@ button{font-family:inherit;cursor:pointer}
 .flip{position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:20;pointer-events:none;
  transform-origin:left center;transform-style:preserve-3d;display:none}
 .flip.on{display:block}
-.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:0 10px 10px 0;
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:0 8px 8px 0;
  background:linear-gradient(260deg,#e9dcbc,var(--paper) 30%,#fffaf0);
  box-shadow:-18px 10px 34px rgba(0,0,0,.35)}
-.flip .back{transform:rotateY(180deg);border-radius:6px 0 0 6px;
+.flip .back{transform:rotateY(180deg);border-radius:8px 0 0 8px;
  background:linear-gradient(100deg,#e9dcbc,var(--paper) 30%,#fffaf0)}
 .flip.fwd{animation:flipF .78s cubic-bezier(.3,.6,.4,1) forwards}
 .flip.bwd{left:0;transform-origin:right center;animation:flipB .78s cubic-bezier(.3,.6,.4,1) forwards}
-.flip.bwd .face{border-radius:6px 0 0 6px}.flip.bwd .back{border-radius:0 10px 10px 0}
+.flip.bwd .face{border-radius:8px 0 0 8px}.flip.bwd .back{border-radius:0 8px 8px 0}
 @keyframes flipF{0%{transform:rotateY(0)}55%{transform:rotateY(-108deg)}100%{transform:rotateY(-180deg)}}
 @keyframes flipB{0%{transform:rotateY(0)}55%{transform:rotateY(108deg)}100%{transform:rotateY(180deg)}}
 /* ---------- cover ---------- */
@@ -179,8 +177,8 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
 /* ---------- mobile: single stacked page, still a book ---------- */
 @media(max-width:760px){
  body{padding:16px 8px 28px}
- .book{transform:rotateX(3deg) rotateY(-3deg);margin:10px 6px 24px}
- .book:hover{transform:rotateX(3deg) rotateY(-3deg)}
+ .book{transform:rotateX(2deg);margin:10px 8px 24px}
+ .book:hover{transform:rotateX(2deg)}
  .spread{grid-template-columns:1fr}
  .spread::after{display:none}
  .leaf{min-height:0;padding:28px 22px 52px}
@@ -365,23 +363,39 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
  .toc-chapter{font-size:18px;padding:8px 24px;margin-bottom:11px}
 }
 
-/* ---------- open-book V angle: ~25deg between the two pages ---------- */
+/* ---------- symmetric open book: spine dead centre, 25deg V ---------- */
 @media(min-width:761px){
- .scene{perspective:1600px;perspective-origin:50% 42%}
- /* book itself only tilts back slightly; the V comes from the leaves */
- .book{transform:rotateX(4deg) scale(.985);margin:18px 38px 34px}
- .book:hover{transform:rotateX(2deg) scale(.985)}
- .book::before,.book::after{opacity:.85}
+ .scene{perspective:1600px;perspective-origin:50% 50%}
+ /* no one-sided tilt: only a tiny symmetric rotateX, identical on hover */
+ .book{transform:rotateX(2deg);transform-origin:50% 50%;margin:18px 40px 34px}
+ .book:hover{transform:rotateX(2deg)}
+ /* symmetric bottom page-block (centre notch mirrors the V);
+    the old right-only side block + skewed edge are removed */
+ .book::before{left:10px;right:10px;bottom:-15px;height:15px;transform:none;
+  clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,50% 78%,0 100%);
+  border-radius:0;box-shadow:0 30px 40px rgba(0,0,0,.5)}
+ .book::after{display:none}
  .book-shadow{margin:-2px 70px 8px;background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.62),transparent 72%)}
+ .cover-board{inset:-11px;border-radius:12px}
+ .spread{grid-template-columns:50% 50%;gap:0;border-radius:8px}
+ .leaf{padding-left:36px;padding-right:36px}
+ .leaf.left{border-radius:8px 0 0 8px}
+ .leaf.right{border-radius:0 8px 8px 0}
+ .leaf.left .corner-tab{border-radius:0 16px 0 8px}
+ .leaf.right .corner-tab{border-radius:16px 0 8px 0}
+ .flip .face{border-radius:0 8px 8px 0}
+ .flip .back{border-radius:8px 0 0 8px}
+ .flip.bwd .face{border-radius:8px 0 0 8px}
+ .flip.bwd .back{border-radius:0 8px 8px 0}
  /* hard cover split in two halves, angled with the leaves */
  .cover-board{background:none;box-shadow:none;transform-style:preserve-3d}
  .cover-board::before,.cover-board::after{content:"";position:absolute;top:0;bottom:0;
   background:linear-gradient(135deg,#0a5c3e,#04301f 70%);
   box-shadow:inset 0 0 0 2px rgba(217,169,59,.55)}
- .cover-board::before{left:0;right:50%;border-radius:10px 2px 2px 10px;
+ .cover-board::before{left:0;right:50%;border-radius:12px 2px 2px 12px;
   transform-origin:100% 50%;transform:rotateY(12.5deg);
   box-shadow:inset 0 0 0 2px rgba(217,169,59,.55),inset -18px 0 24px rgba(0,0,0,.5)}
- .cover-board::after{left:50%;right:0;border-radius:2px 14px 14px 2px;
+ .cover-board::after{left:50%;right:0;border-radius:2px 12px 12px 2px;
   transform-origin:0 50%;transform:rotateY(-12.5deg);
   box-shadow:inset 0 0 0 2px rgba(217,169,59,.55),inset 18px 0 24px rgba(0,0,0,.5)}
  .view{transform-style:preserve-3d}
@@ -402,8 +416,82 @@ h2.page-title{font-size:clamp(27px,3.6vw,36px);color:var(--green);line-height:1.
  @keyframes flipF{0%{transform:rotateY(-12.5deg)}55%{transform:rotateY(-102deg)}100%{transform:rotateY(-167.5deg)}}
  @keyframes flipB{0%{transform:rotateY(12.5deg)}55%{transform:rotateY(102deg)}100%{transform:rotateY(167.5deg)}}
 }
+@media(max-width:760px){
+ /* stacked pages: centred, gentle symmetric tilt only, no side block */
+ .scene{perspective:1200px;perspective-origin:50% 50%}
+ .book,.book:hover{transform:rotateX(2deg);transform-origin:50% 50%;margin:10px 8px 24px}
+ .book::before{left:8px;right:8px;bottom:-13px;height:13px;transform:none;border-radius:0 0 6px 6px}
+ .book::after{display:none}
+ .cover-board{inset:-8px;border-radius:12px}
+ .book-shadow{margin:-2px 34px 6px}
+}
 @media(prefers-reduced-motion:reduce){
  .book,.book:hover{transform:none;transition:none}
+}
+
+/* ---------- FIX: blank right page + open-book feel + equal 1in frame ----------
+   Cause: cover-board halves were COPLANAR with the leaves (same rotateY,
+   same spine line) inside preserve-3d, so depth sorting let the solid
+   green cover half paint OVER the right leaf, hiding its content.
+   Fix: cover halves pushed 16px BEHIND the leaf planes (translateZ),
+   leaves lifted 2px toward viewer; cover never receives clicks. */
+:root{--frame:min(96px,8vw,9vh)} /* ~1 inch of table background, scaled */
+body{padding:0}
+.scene{position:relative;width:calc(100vw - 2*var(--frame));max-width:none;
+ margin:var(--frame) auto}
+.book{margin:0}
+.cover-board{pointer-events:none;z-index:0}
+.view,.spread{z-index:2}
+.leaf{backface-visibility:hidden}
+.leaf>*{width:min(100%,780px);margin-left:auto;margin-right:auto}
+.leaf>.corner-tab,.leaf>.pageno,.leaf>.cover-in{width:auto;margin:0}
+@media(min-width:761px){
+ :root{--page-h:clamp(520px,calc(100dvh - 2*var(--frame)),920px)}
+ .leaf{padding-left:clamp(36px,4vw,72px);padding-right:clamp(36px,4vw,72px)}
+ /* cover halves BEHIND leaves */
+ .cover-board::before{transform:rotateY(12.5deg) translateZ(-16px)}
+ .cover-board::after{transform:rotateY(-12.5deg) translateZ(-16px)}
+ /* leaves in front, page-stack thickness shadows, mirror symmetric */
+ .leaf.left{transform:rotateY(12.5deg) translateZ(2px);
+  box-shadow:-3px 3px 0 #f3e7c8,-6px 6px 0 #e8dcc0,-9px 9px 0 #dcc9a3,
+   inset -34px 0 38px -20px rgba(70,45,10,.55),-24px 28px 40px rgba(0,0,0,.45)}
+ .leaf.right{transform:rotateY(-12.5deg) translateZ(2px);
+  box-shadow:3px 3px 0 #f3e7c8,6px 6px 0 #e8dcc0,9px 9px 0 #dcc9a3,
+   inset 34px 0 38px -20px rgba(70,45,10,.55),24px 28px 40px rgba(0,0,0,.45)}
+ /* page curvature: dark spine -> light mid-page -> slight dark outer edge */
+ .leaf.left:not(.cover){background:linear-gradient(90deg,#e2d0aa 0,#f7ecd2 7%,
+  #fffaf0 38%,#fdf6e3 66%,#ecdcae 90%,#c9ae76 100%)}
+ .leaf.right:not(.cover){background:linear-gradient(90deg,#c9ae76 0,#ecdcae 10%,
+  #fdf6e3 34%,#fffaf0 62%,#f7ecd2 93%,#e2d0aa 100%)}
+ /* stronger spine gutter shading */
+ .leaf.left::after,.leaf.right::after{width:88px;z-index:4}
+ .leaf.left::after{background:linear-gradient(90deg,transparent,rgba(60,40,10,.20) 52%,rgba(34,20,4,.55))}
+ .leaf.right::after{background:linear-gradient(270deg,transparent,rgba(60,40,10,.20) 52%,rgba(34,20,4,.55))}
+ /* visible page-thickness edge on both outer sides, symmetric */
+ .leaf.left::before,.leaf.right::before{content:"";position:absolute;top:0;bottom:0;
+  width:11px;pointer-events:none;z-index:4}
+ .leaf.left::before{left:0;background:repeating-linear-gradient(90deg,#fff8e6 0 2px,#d9c69c 2px 3px);
+  box-shadow:inset -6px 0 8px rgba(90,65,20,.45)}
+ .leaf.right::before{right:0;background:repeating-linear-gradient(270deg,#fff8e6 0 2px,#d9c69c 2px 3px);
+  box-shadow:inset 6px 0 8px rgba(90,65,20,.45)}
+ /* centre spine shadow over the join */
+ .spread::after{display:block;left:50%;width:96px;transform:translateX(-50%);
+  z-index:6;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(50,32,8,.28) 36%,rgba(30,18,3,.52) 50%,rgba(50,32,8,.28) 64%,transparent)}
+ /* nav + indicator live inside the bottom 1in frame, margin stays equal */
+ .book-shadow{position:absolute;left:70px;right:70px;bottom:-34px;margin:0}
+ .nav{position:absolute;left:0;right:0;top:calc(100% + 12px);max-width:none;margin:0;padding:0 4px}
+ .indicator{position:absolute;left:0;right:0;top:calc(100% + 68px);margin:0}
+}
+@media(max-width:760px){
+ :root{--frame:clamp(14px,4.5vw,24px)}
+ .scene{width:calc(100vw - 2*var(--frame));margin:var(--frame) auto}
+ .book,.book:hover{margin:0}
+ .cover-board{pointer-events:none}
+ .book-shadow{position:static;margin:-2px 34px 6px}
+ .nav{position:static;margin:16px auto 0}
+ .indicator{position:static;margin-top:10px}
+ body{padding-bottom:var(--frame)}
 }
 </style>
 </head>
