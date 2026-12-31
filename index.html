@@ -94,20 +94,25 @@ a.row:hover{background:#ede4fa}
  .duo .btn{font-size:15px}
  .duo .photo .btn{font-size:15.5px}
 }
-/* contact inside footer */
-.f-contact{max-width:560px;margin:24px auto 0;text-align:left}
-.f-contact h3{text-align:center;color:var(--gold2);font-size:20px;margin-bottom:13px}
-.f-contact .row{background:rgba(255,255,255,.1);border-color:rgba(246,210,122,.45);color:#fff;font-size:16.5px}
-.f-contact a.row{color:#fff}
-.f-contact a.row:hover{background:rgba(255,255,255,.2)}
-.f-contact .row .go{color:var(--gold2)}
-.f-contact .row.soon{color:#cfe6d8;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18)}
+/* contact inside footer: icon buttons */
+.f-contact{max-width:560px;margin:12px auto 0;text-align:center}
+.f-icons{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.f-icon{display:inline-flex;text-decoration:none;color:#fff}
+.f-icon .btn{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 4px 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35);transition:transform .15s ease}
+.f-icon .btn svg{width:24px;height:24px;fill:#fff;display:block}
+a.f-icon:hover .btn,a.f-icon:focus-visible .btn{transform:translateY(-3px) scale(1.05)}
+.f-icon.fb .btn{background:#1877f2}
+.f-icon.web .btn{background:linear-gradient(135deg,#0e9f8a,#0b6e4f)}
+.f-icon.wa .btn{background:#25d366;opacity:.45;filter:grayscale(.35)}
+.f-icon.letter .btn{background:linear-gradient(135deg,#c0392b,#e67e22)}
+
 /* footer */
-footer{margin-top:14px;text-align:center;color:#dff2e6;padding:30px 20px 38px;
+footer{margin-top:10px;text-align:center;color:#dff2e6;padding:16px 16px 18px;
  background:linear-gradient(140deg,#03291c,#0b6e4f)}
-footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;padding:2px;border:3px solid var(--gold)}
-footer .f-org{font-weight:700;font-size:19px;margin-top:10px;color:#fff}
-footer .f-addr{font-size:15.5px;opacity:.9}
+footer img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;padding:2px;border:3px solid var(--gold)}
+footer .f-org{font-weight:700;font-size:15px;margin-top:6px;color:#fff}
+footer .f-addr{font-size:13px;opacity:.9;margin-top:2px}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -173,12 +178,11 @@ footer .f-addr{font-size:15.5px;opacity:.9}
   <div class="f-org">NBD Central Library — উত্তর ব্রাহ্মণ ডেঙ্গা প্রবাসী ও যুব কল্যাণ পরিষদ</div>
   <div class="f-addr">উত্তর ব্রাহ্মণ ডেঙ্গা, চরতী, সাতকানিয়া, চট্টগ্রাম</div>
   <div class="f-contact">
-    <h3>💬 যোগাযোগ</h3>
-    <div class="rows">
-        <a class="row" href="https://facebook.com/nbdeaywc" target="_blank" rel="noopener"><span class="ic">📘</span>আমাদের Facebook Page<span class="go">→</span></a>
-        <a class="row" href="https://ubdclub.pythonanywhere.com/" target="_blank" rel="noopener"><span class="ic">🌐</span>মূল সংগঠনের ওয়েবসাইট<span class="go">→</span></a>
-        <div class="row soon"><span class="ic">💬</span>WhatsApp: শীঘ্রই যোগ করা হবে</div>
-        <div class="row soon"><span class="ic">✉️</span>লাইব্রেরিতে চিঠি পাঠান: শীঘ্রই চালু হবে</div>
+    <div class="f-icons">
+      <a class="f-icon fb" href="https://facebook.com/nbdeaywc" target="_blank" rel="noopener" aria-label="আমাদের Facebook Page" title="আমাদের Facebook Page"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span></a>
+      <a class="f-icon web" href="https://ubdclub.pythonanywhere.com/" target="_blank" rel="noopener" aria-label="মূল সংগঠনের ওয়েবসাইট" title="মূল সংগঠনের ওয়েবসাইট"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 6h-3a15.6 15.6 0 0 0-1.3-3.3A8 8 0 0 1 19.9 8zM12 4.1c.8 1 1.6 2.3 2.1 3.9H9.9C10.4 6.4 11.2 5.1 12 4.1zM4.1 8a8 8 0 0 1 4.3-3.3A15.6 15.6 0 0 0 7.1 8h-3zm-.2 2h3c.1 1 .2 2 .4 3H4.2A8 8 0 0 1 3.9 10zm.3 5h3.1c.3 1.2.7 2.3 1.3 3.3A8 8 0 0 1 4.2 15zm3-2c-.2-1-.3-2-.4-3h8.4c-.1 1-.2 2-.4 3H7.2zm4.8 6.9c-.8-1-1.6-2.3-2.1-3.9h4.2c-.5 1.6-1.3 2.9-2.1 3.9zm2.1-6.9c.2-1 .3-2 .4-3h3a8 8 0 0 1-.3 3h-3.1zm1.5 5.3c.6-1 1-2.1 1.3-3.3h3a8 8 0 0 1-4.3 3.3z"/></svg></span></a>
+      <span class="f-icon wa" role="img" aria-label="WhatsApp: শীঘ্রই যোগ করা হবে" title="WhatsApp: শীঘ্রই যোগ করা হবে"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span></span>
+      <span class="f-icon letter" role="img" aria-label="লাইব্রেরিতে চিঠি পাঠান: শীঘ্রই চালু হবে" title="লাইব্রেরিতে চিঠি পাঠান: শীঘ্রই চালু হবে"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4zM4 8.9V17h16V8.9l-8 5.6-8-5.6z"/></svg></span></span>
     </div>
   </div>
 </footer>
